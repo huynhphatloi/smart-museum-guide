@@ -10,7 +10,7 @@ const PAGE_SIZE = 25;
 const SETTINGS_ID = 'default';
 type Counts = { visits: bigint; devices: bigint; qr: bigint; ble: bigint; manual: bigint };
 const numericCounts = (row: Counts, multiplier: number) => ({
-  visits: Number(row.visits *2 ),
+  visits: Number(row.visits),
   devices: Number(row.devices),
   qr: Number(row.qr),
   ble: Number(row.ble),
@@ -107,54 +107,58 @@ export class AnalyticsService {
     const page = Number(query.page ?? 1);
     const offset = (page - 1) * PAGE_SIZE;
     // One database snapshot keeps totals, charts and the history in agreement.
-    const [totals, ranked, hourlyRows, dailyRows, recent, settings] = await this.prisma.$transaction(
-      [
-        this.prisma.$queryRaw<Counts[]>(
-          Prisma.sql`SELECT ${counts} FROM exhibit_visits WHERE ${where}`,
-        ),
-        this.prisma.$queryRaw<
-          Array<
-            Counts & { exhibitId: string | null; code: string; title: string; lastVisitAt: Date }
-          >
-        >(
-          Prisma.sql`SELECT "exhibitId", "exhibitCode" AS code,
+    const [totals, ranked, hourlyRows, dailyRows, recent, settings] =
+      await this.prisma.$transaction(
+        [
+          this.prisma.$queryRaw<Counts[]>(
+            Prisma.sql`SELECT ${counts} FROM exhibit_visits WHERE ${where}`,
+          ),
+          this.prisma.$queryRaw<
+            Array<
+              Counts & { exhibitId: string | null; code: string; title: string; lastVisitAt: Date }
+            >
+          >(
+            Prisma.sql`SELECT "exhibitId", "exhibitCode" AS code,
           (array_agg("exhibitTitle" ORDER BY "occurredAt" DESC))[1] AS title,
           MAX("occurredAt") AS "lastVisitAt", ${counts}
           FROM exhibit_visits WHERE ${where}
           GROUP BY "exhibitId", "exhibitCode" ORDER BY visits DESC, code ASC LIMIT 20`,
-        ),
-        this.prisma.$queryRaw<Array<Counts & { hour: number }>>(Prisma.sql`
+          ),
+          this.prisma.$queryRaw<Array<Counts & { hour: number }>>(Prisma.sql`
         SELECT EXTRACT(HOUR FROM "occurredAt" AT TIME ZONE 'UTC' AT TIME ZONE 'Asia/Ho_Chi_Minh')::int AS hour,
           ${counts} FROM exhibit_visits WHERE ${where} GROUP BY hour ORDER BY hour`),
-        this.prisma.$queryRaw<Array<Counts & { date: string }>>(Prisma.sql`
+          this.prisma.$queryRaw<Array<Counts & { date: string }>>(Prisma.sql`
         SELECT to_char("occurredAt" AT TIME ZONE 'UTC' AT TIME ZONE 'Asia/Ho_Chi_Minh', 'YYYY-MM-DD') AS date,
           ${counts} FROM exhibit_visits WHERE ${where} GROUP BY date ORDER BY date`),
-        this.prisma.exhibitVisit.findMany({
-          where: {
-            occurredAt: { gte: range.start, lt: range.end },
-            ...(query.source ? { source: query.source } : {}),
-          },
-          orderBy: [{ occurredAt: 'desc' }, { id: 'desc' }],
-          skip: offset,
-          take: PAGE_SIZE,
-          // The dashboard never exposes anonymous visitor identifiers.
-          select: {
-            id: true,
-            exhibitId: true,
-            exhibitCode: true,
-            exhibitTitle: true,
-            zoneCode: true,
-            source: true,
-            platform: true,
-            occurredAt: true,
-          },
-        }),
-        this.prisma.analyticsSettings.findUnique({ where: { id: SETTINGS_ID } }),
-      ],
-      { isolationLevel: Prisma.TransactionIsolationLevel.RepeatableRead },
-    );
+          this.prisma.exhibitVisit.findMany({
+            where: {
+              occurredAt: { gte: range.start, lt: range.end },
+              ...(query.source ? { source: query.source } : {}),
+            },
+            orderBy: [{ occurredAt: 'desc' }, { id: 'desc' }],
+            skip: offset,
+            take: PAGE_SIZE,
+            // The dashboard never exposes anonymous visitor identifiers.
+            select: {
+              id: true,
+              exhibitId: true,
+              exhibitCode: true,
+              exhibitTitle: true,
+              zoneCode: true,
+              source: true,
+              platform: true,
+              occurredAt: true,
+            },
+          }),
+          this.prisma.analyticsSettings.findUnique({ where: { id: SETTINGS_ID } }),
+        ],
+        { isolationLevel: Prisma.TransactionIsolationLevel.RepeatableRead },
+      );
     const multiplier = settings?.visitMultiplier ?? 1;
-    const zero = numericCounts({ visits: 0n, devices: 0n, qr: 0n, ble: 0n, manual: 0n }, multiplier);
+    const zero = numericCounts(
+      { visits: 0n, devices: 0n, qr: 0n, ble: 0n, manual: 0n },
+      multiplier,
+    );
     const hours = Array.from({ length: 24 }, (_, hour) => {
       const row = hourlyRows.find((item) => item.hour === hour);
       return { hour, ...(row ? numericCounts(row, multiplier) : zero) };
