@@ -1,6 +1,6 @@
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
-import React, { useEffect, useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { AccessibilityInfo, ActivityIndicator, Animated, Image, Pressable, StyleSheet, Text, View } from 'react-native';
 import { RootStackParamList } from '../../../application/navigation/types';
 import { t } from '../../../shared/i18n';
@@ -230,7 +230,7 @@ const styles = StyleSheet.create({
     width: '100%',
     height: '100%',
   },
-  imageOverlay: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(29, 22, 17, 0.12)' },
+  imageOverlay: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(29, 22, 17, 0.12)' },
   imageLabel: { position: 'absolute', top: 15, left: 15, overflow: 'hidden', backgroundColor: theme.colors.paper, color: theme.colors.accentDark, fontFamily: theme.type.body, fontSize: 11, fontWeight: '700', letterSpacing: 1, paddingHorizontal: 12, paddingVertical: 8 },
   imageFallback: {
     height: 210,
@@ -256,6 +256,6 @@ const styles = StyleSheet.create({
   },
   emptyImageWrap: { width: '100%', height: 280, marginBottom: theme.spacing(2.5), overflow: 'hidden', borderRadius: 12, backgroundColor: theme.colors.line },
   emptyImage: { width: '100%', height: '100%' },
-  emptyImageShade: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(24, 17, 14, 0.38)' },
+  emptyImageShade: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(24, 17, 14, 0.38)' },
   emptyImageText: { position: 'absolute', left: 20, right: 20, bottom: 19, color: theme.colors.white, fontFamily: theme.type.display, fontSize: 34, lineHeight: 38 },
 });

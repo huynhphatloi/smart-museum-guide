@@ -1,11 +1,13 @@
-import type { AVPlaybackStatus } from 'expo-av';
+import type { AudioStatus } from 'expo-audio';
+
+export type NarrationStatus = Pick<AudioStatus, 'isLoaded' | 'playing' | 'didJustFinish' | 'error'>;
 
 export interface NarrationSound {
   playAsync(): Promise<unknown>;
   pauseAsync(): Promise<unknown>;
   replayAsync(): Promise<unknown>;
   unloadAsync(): Promise<unknown>;
-  setOnPlaybackStatusUpdate(listener: ((status: AVPlaybackStatus) => void) | null): void;
+  setOnPlaybackStatusUpdate(listener: ((status: NarrationStatus) => void) | null): void;
 }
 
 export interface NarrationState {
@@ -86,12 +88,13 @@ export class NarrationPlayer {
         }
         this.sound.setOnPlaybackStatusUpdate((status) => {
           if (this.current !== entry || this.loadedFor !== entry) return;
-          if (!status.isLoaded) {
-            if (status.error) this.publish(entry, { error: true, playing: false });
+          if (status.error) {
+            this.publish(entry, { error: true, playing: false });
             return;
           }
+          if (!status.isLoaded) return;
           if (status.didJustFinish) entry.finished = true;
-          this.publish(entry, { playing: status.isPlaying });
+          this.publish(entry, { playing: status.playing });
         });
       }
       if (entry.finished) await this.sound?.replayAsync();

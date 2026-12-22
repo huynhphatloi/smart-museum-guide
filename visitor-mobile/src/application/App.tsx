@@ -1,6 +1,5 @@
 import { StatusBar } from 'expo-status-bar';
 import { useFonts } from 'expo-font';
-import React from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { PositioningProvider } from '../features/indoor-positioning/model/PositioningContext';

@@ -12,7 +12,8 @@ const CHANNEL_ID = 'zone-arrivals';
 // visitor is walking around with the guide.
 Notifications.setNotificationHandler({
   handleNotification: async () => ({
-    shouldShowAlert: true,
+    shouldShowBanner: true,
+    shouldShowList: true,
     shouldPlaySound: true,
     shouldSetBadge: false,
   }),

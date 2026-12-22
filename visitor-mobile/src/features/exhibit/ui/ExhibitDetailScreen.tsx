@@ -1,5 +1,5 @@
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
-import React, { useCallback, useRef } from 'react';
+import { useCallback, useRef } from 'react';
 import { useFocusEffect } from '@react-navigation/native';
 import { ActivityIndicator, AppState, Image, StyleSheet, Text, View } from 'react-native';
 import { trackExhibitVisit } from '../../analytics/model/track-visit';
