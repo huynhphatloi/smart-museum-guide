@@ -1,5 +1,4 @@
-import type { AVPlaybackStatus } from 'expo-av';
-import { NarrationPlayer, NarrationSound, NarrationState } from './narration-player';
+import { NarrationPlayer, NarrationSound, NarrationState, NarrationStatus } from './narration-player';
 
 function deferred<T>() {
   let resolve!: (value: T) => void;
@@ -9,21 +8,21 @@ function deferred<T>() {
   return { promise, resolve };
 }
 
-function sound(): NarrationSound & { status: (status: AVPlaybackStatus) => void } {
+function sound(): NarrationSound & { status: (status: NarrationStatus) => void } {
   const fake = {
     playAsync: jest.fn(async () => undefined),
     pauseAsync: jest.fn(async () => undefined),
     replayAsync: jest.fn(async () => undefined),
     unloadAsync: jest.fn(async () => undefined),
-    status: (_status: AVPlaybackStatus): void => undefined,
-    setOnPlaybackStatusUpdate: jest.fn((listener: ((status: AVPlaybackStatus) => void) | null) => {
+    status: (_status: NarrationStatus): void => undefined,
+    setOnPlaybackStatusUpdate: jest.fn((listener: ((status: NarrationStatus) => void) | null) => {
       fake.status = listener ?? (() => undefined);
     }),
   };
   return fake;
 }
 
-const finished = { isLoaded: true, isPlaying: false, didJustFinish: true } as AVPlaybackStatus;
+const finished: NarrationStatus = { isLoaded: true, playing: false, didJustFinish: true };
 
 describe('exclusive narration player', () => {
   it('waits for the old sound to unload before allocating or playing the replacement', async () => {

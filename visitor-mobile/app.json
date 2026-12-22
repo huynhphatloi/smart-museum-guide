@@ -7,7 +7,6 @@
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "light",
-    "newArchEnabled": false,
     "splash": {
       "image": "./assets/splash.png",
       "resizeMode": "contain",
@@ -51,6 +50,14 @@
           "isBackgroundEnabled": false,
           "modes": ["peripheral", "central"],
           "bluetoothAlwaysPermission": "The guide uses Bluetooth to detect the museum beacon nearest to you."
+        }
+      ],
+      [
+        "expo-audio",
+        {
+          "microphonePermission": false,
+          "recordAudioAndroid": false,
+          "enableBackgroundPlayback": false
         }
       ],
       [
