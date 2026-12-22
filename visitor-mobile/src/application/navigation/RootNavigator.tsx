@@ -1,7 +1,6 @@
 import { NavigationContainer } from '@react-navigation/native';
 import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
 import { createNativeStackNavigator } from '@react-navigation/native-stack';
-import React from 'react';
 import Svg, { Circle, Path, Rect } from 'react-native-svg';
 import { ExhibitDetailScreen } from '../../features/exhibit/ui/ExhibitDetailScreen';
 import { pt } from '../../features/indoor-positioning/i18n';

@@ -1,7 +1,7 @@
 import { useNavigation } from '@react-navigation/native';
 import { NativeStackNavigationProp } from '@react-navigation/native-stack';
 import { CameraView, useCameraPermissions } from 'expo-camera';
-import React, { useState } from 'react';
+import { useState } from 'react';
 import Svg, { Path, Rect } from 'react-native-svg';
 import { Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { RootStackParamList } from '../../../application/navigation/types';

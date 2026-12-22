@@ -1,6 +1,6 @@
 import type { AudioStatus } from 'expo-audio';
 
-export type NarrationStatus = Pick<AudioStatus, 'isLoaded' | 'playing' | 'didJustFinish'>;
+export type NarrationStatus = Pick<AudioStatus, 'isLoaded' | 'playing' | 'didJustFinish' | 'error'>;
 
 export interface NarrationSound {
   playAsync(): Promise<unknown>;
@@ -88,6 +88,10 @@ export class NarrationPlayer {
         }
         this.sound.setOnPlaybackStatusUpdate((status) => {
           if (this.current !== entry || this.loadedFor !== entry) return;
+          if (status.error) {
+            this.publish(entry, { error: true, playing: false });
+            return;
+          }
           if (!status.isLoaded) return;
           if (status.didJustFinish) entry.finished = true;
           this.publish(entry, { playing: status.playing });

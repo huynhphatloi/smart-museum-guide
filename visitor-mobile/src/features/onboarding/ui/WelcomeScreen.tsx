@@ -1,5 +1,5 @@
 import { NativeStackScreenProps } from '@react-navigation/native-stack';
-import React, { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { AccessibilityInfo, ActivityIndicator, Animated, StyleSheet, Text, View } from 'react-native';
 import { RootStackParamList } from '../../../application/navigation/types';
 import { LanguagePicker } from '../../preferences/ui/LanguagePicker';
@@ -95,7 +95,7 @@ const styles = StyleSheet.create({
   mastheadText: { color: theme.colors.ink, fontFamily: theme.type.body, fontSize: 14, fontWeight: '600' },
   hero: { height: 328, overflow: 'hidden', backgroundColor: theme.colors.ink, borderRadius: 12 },
   image: { width: '100%', height: '100%' },
-  heroShade: { ...StyleSheet.absoluteFillObject, backgroundColor: 'rgba(27, 19, 15, 0.37)' },
+  heroShade: { ...StyleSheet.absoluteFill, backgroundColor: 'rgba(27, 19, 15, 0.37)' },
   heroTop: { position: 'absolute', top: 20, left: 20, right: 20 },
   heroTopText: { color: '#F4E8D6', fontFamily: theme.type.body, fontSize: 11, fontWeight: '700', letterSpacing: 1.5 },
   heroBottom: { position: 'absolute', left: 20, right: 20, bottom: 23 },

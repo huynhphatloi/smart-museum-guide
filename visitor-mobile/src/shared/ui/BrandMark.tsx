@@ -1,4 +1,3 @@
-import React from 'react';
 import Svg, { Circle, Path } from 'react-native-svg';
 
 export function BrandMark({ size = 40, light = false }: { size?: number; light?: boolean }) {

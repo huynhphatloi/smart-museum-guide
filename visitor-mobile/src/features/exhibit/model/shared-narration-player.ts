@@ -4,18 +4,24 @@ import { NarrationPlayer, NarrationSound } from './narration-player';
 export const narrationPlayer = new NarrationPlayer(async (url) => {
   await setAudioModeAsync({ playsInSilentMode: true, shouldPlayInBackground: false });
   const player = createAudioPlayer({ uri: url });
-  await untilLoaded(player);
+  try {
+    await untilLoaded(player);
+  } catch (error) {
+    player.release();
+    throw error;
+  }
   return toNarrationSound(player);
 });
 
 /** expo-audio returns the player before the file is loaded. */
 function untilLoaded(player: AudioPlayer): Promise<void> {
   if (player.isLoaded) return Promise.resolve();
-  return new Promise((resolve) => {
+  return new Promise((resolve, reject) => {
     const subscription = player.addListener('playbackStatusUpdate', (status) => {
-      if (!status.isLoaded) return;
+      if (!status.isLoaded && !status.error) return;
       subscription.remove();
-      resolve();
+      if (status.error) reject(new Error(status.error));
+      else resolve();
     });
   });
 }

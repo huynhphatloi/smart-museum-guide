@@ -1,4 +1,9 @@
-import { NarrationPlayer, NarrationSound, NarrationState, NarrationStatus } from './narration-player';
+import {
+  NarrationPlayer,
+  NarrationSound,
+  NarrationState,
+  NarrationStatus,
+} from './narration-player';
 
 function deferred<T>() {
   let resolve!: (value: T) => void;
@@ -22,7 +27,12 @@ function sound(): NarrationSound & { status: (status: NarrationStatus) => void }
   return fake;
 }
 
-const finished: NarrationStatus = { isLoaded: true, playing: false, didJustFinish: true };
+const finished: NarrationStatus = {
+  isLoaded: true,
+  playing: false,
+  didJustFinish: true,
+  error: null,
+};
 
 describe('exclusive narration player', () => {
   it('waits for the old sound to unload before allocating or playing the replacement', async () => {
