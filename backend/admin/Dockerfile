@@ -2,7 +2,7 @@
 # Coolify: Base Directory = backend, Dockerfile = admin/Dockerfile
 # NEXT_PUBLIC_API_URL is baked in at build time (rebuild when the API domain changes).
 
-FROM node:20-bookworm-slim AS deps
+FROM node:22-bookworm-slim AS deps
 WORKDIR /app
 
 COPY package.json package-lock.json ./
@@ -22,7 +22,7 @@ ENV NEXT_PUBLIC_INDOOR_MAP=$NEXT_PUBLIC_INDOOR_MAP
 
 RUN npm --workspace admin run build
 
-FROM node:20-bookworm-slim AS runner
+FROM node:22-bookworm-slim AS runner
 WORKDIR /app
 
 ENV NODE_ENV=production

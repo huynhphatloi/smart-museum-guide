@@ -14,7 +14,8 @@ export const analyticsCopy = {
     visits: 'Lượt thực tế',
     converted: 'Lượt quy đổi',
     multiplier: 'Hệ số quy đổi',
-    multiplierHint: 'Áp dụng chung cho toàn bộ dữ liệu, kể cả lượt đã ghi nhận. Lượt quy đổi = lượt thực tế × hệ số. Số thiết bị và lịch sử giữ nguyên.',
+    multiplierHint:
+      'Áp dụng chung cho toàn bộ dữ liệu, kể cả lượt đã ghi nhận. Lượt quy đổi = lượt thực tế × hệ số. Số thiết bị và lịch sử giữ nguyên.',
     multiplierRange: 'Số nguyên từ 1 đến 100; mặc định ×1.',
     saveMultiplier: 'Lưu hệ số',
     saving: 'Đang lưu…',
@@ -65,13 +66,15 @@ export const analyticsCopy = {
     visits: 'Actual visits',
     converted: 'Converted visits',
     multiplier: 'Visit multiplier',
-    multiplierHint: 'Shared across all data, including previously recorded visits. Converted visits = actual visits × multiplier. Device counts and history stay unchanged.',
+    multiplierHint:
+      'Shared across all data, including previously recorded visits. Converted visits = actual visits × multiplier. Device counts and history stay unchanged.',
     multiplierRange: 'An integer from 1 to 100; default ×1.',
     saveMultiplier: 'Save multiplier',
     saving: 'Saving…',
     saved: 'Multiplier saved.',
     saveError: 'Could not save the multiplier. Check your connection and retry.',
-    channelsHint: 'QR, BLE and manual code columns show converted visits using the current multiplier.',
+    channelsHint:
+      'QR, BLE and manual code columns show converted visits using the current multiplier.',
     devices: 'Distinct devices',
     rule: 'One device opening the same exhibit through the same channel within 30 minutes counts as one visit. Distinct devices estimate visitors; multiple apps, browsers, devices or cleared app data can count a person again.',
     hourly: 'Converted visits by hour',

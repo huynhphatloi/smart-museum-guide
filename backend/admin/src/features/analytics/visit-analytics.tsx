@@ -232,7 +232,9 @@ export function VisitAnalyticsPanel() {
                       <span className="text-[10px] tabular-nums">{row.converted.visits || ''}</span>
                       <div
                         className="w-full bg-primary/80"
-                        style={{ height: row.visits ? Math.max(3, (row.converted.visits / peak) * 112) : 1 }}
+                        style={{
+                          height: row.visits ? Math.max(3, (row.converted.visits / peak) * 112) : 1,
+                        }}
                       />
                     </div>
                     <span
@@ -251,7 +253,8 @@ export function VisitAnalyticsPanel() {
               {busiest?.visits ? (
                 <>
                   <span className="mx-3 text-muted-foreground">·</span>
-                  {copy.peakDay}: {date(busiest.date)} ({number(busiest.converted.visits)} {copy.converted.toLowerCase()})
+                  {copy.peakDay}: {date(busiest.date)} ({number(busiest.converted.visits)}{' '}
+                  {copy.converted.toLowerCase()})
                 </>
               ) : null}
             </p>
@@ -291,7 +294,14 @@ export function VisitAnalyticsPanel() {
                       )}
                       <p className="text-xs text-muted-foreground">{row.code}</p>
                     </TableCell>
-                    {[row.visits, row.converted.visits, row.devices, row.converted.qr, row.converted.ble, row.converted.manual].map((value, index) => (
+                    {[
+                      row.visits,
+                      row.converted.visits,
+                      row.devices,
+                      row.converted.qr,
+                      row.converted.ble,
+                      row.converted.manual,
+                    ].map((value, index) => (
                       <TableCell key={index} className="text-right tabular-nums">
                         {number(value)}
                       </TableCell>
@@ -318,7 +328,14 @@ export function VisitAnalyticsPanel() {
                 <TableHeader>
                   <TableRow>
                     <TableHead>{copy.date}</TableHead>
-                    {[copy.visits, convertedLabel(copy.converted), copy.devices, convertedLabel('QR'), convertedLabel('BLE'), convertedLabel(copy.manual)].map((label) => (
+                    {[
+                      copy.visits,
+                      convertedLabel(copy.converted),
+                      copy.devices,
+                      convertedLabel('QR'),
+                      convertedLabel('BLE'),
+                      convertedLabel(copy.manual),
+                    ].map((label) => (
                       <TableHead className="text-right" key={label}>
                         {label}
                       </TableHead>
@@ -329,7 +346,14 @@ export function VisitAnalyticsPanel() {
                   {data.daily.map((row) => (
                     <TableRow key={row.date}>
                       <TableCell>{date(row.date)}</TableCell>
-                      {[row.visits, row.converted.visits, row.devices, row.converted.qr, row.converted.ble, row.converted.manual].map((n, index) => (
+                      {[
+                        row.visits,
+                        row.converted.visits,
+                        row.devices,
+                        row.converted.qr,
+                        row.converted.ble,
+                        row.converted.manual,
+                      ].map((n, index) => (
                         <TableCell className="text-right tabular-nums" key={index}>
                           {number(n)}
                         </TableCell>

@@ -10,7 +10,7 @@ export const envSchema = z.object({
   DATABASE_URL: z.string().min(1, 'DATABASE_URL is required'),
 
   JWT_SECRET: z.string().min(8, 'JWT_SECRET must be at least 8 characters'),
-  JWT_EXPIRES_IN: z.string().default('12h'),
+  JWT_EXPIRES_IN: z.string().regex(/^[0-9]+[smhdw]$/).default('12h'),
 
   PORT: z.coerce.number().int().positive().default(3001),
   PUBLIC_BASE_URL: z.string().url().default('http://localhost:3001'),
@@ -140,7 +140,7 @@ export interface AppConfig {
   nodeEnv: RawEnv['NODE_ENV'];
   databaseUrl: string;
   jwtSecret: string;
-  jwtExpiresIn: string;
+  jwtExpiresIn: `${number}${"s" | "m" | "h" | "d" | "w"}`;
   port: number;
   publicBaseUrl: string;
   visitorWebUrl: string;
@@ -190,7 +190,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     nodeEnv: value.NODE_ENV,
     databaseUrl: value.DATABASE_URL,
     jwtSecret: value.JWT_SECRET,
-    jwtExpiresIn: value.JWT_EXPIRES_IN,
+    jwtExpiresIn: value.JWT_EXPIRES_IN as AppConfig['jwtExpiresIn'],
     port: value.PORT,
     publicBaseUrl: value.PUBLIC_BASE_URL.replace(/\/$/, ''),
     visitorWebUrl: value.VISITOR_WEB_URL.replace(/\/$/, ''),

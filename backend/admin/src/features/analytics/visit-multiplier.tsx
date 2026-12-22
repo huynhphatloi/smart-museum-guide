@@ -55,7 +55,11 @@ export function VisitMultiplier({ value }: { value: number }) {
             className="w-28 text-base tabular-nums"
           />
         </label>
-        <Button type="submit" variant="outline" disabled={save.isPending || Number(current) === value}>
+        <Button
+          type="submit"
+          variant="outline"
+          disabled={save.isPending || Number(current) === value}
+        >
           {save.isPending ? copy.saving : copy.saveMultiplier}
         </Button>
         <p id="multiplier-range" className="pb-2 text-sm text-muted-foreground">
@@ -65,8 +69,14 @@ export function VisitMultiplier({ value }: { value: number }) {
       <p id="multiplier-hint" className="max-w-3xl text-sm leading-relaxed text-muted-foreground">
         {copy.multiplierHint}
       </p>
-      {save.isError ? <p role="alert" className="text-sm text-destructive">{copy.saveError}</p> : null}
-      <p role="status" className="text-sm">{save.isSuccess ? copy.saved : ''}</p>
+      {save.isError ? (
+        <p role="alert" className="text-sm text-destructive">
+          {copy.saveError}
+        </p>
+      ) : null}
+      <p role="status" className="text-sm">
+        {save.isSuccess ? copy.saved : ''}
+      </p>
     </form>
   );
 }

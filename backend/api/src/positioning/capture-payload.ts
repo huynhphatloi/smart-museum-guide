@@ -53,6 +53,6 @@ export function parseCapturePayload(
   return { ok: true, samples: parsedSamples.data, fingerprint: parsedFingerprint.data };
 }
 
-function formatPath(path: Array<string | number>): string {
-  return path.length > 0 ? `.${path.join('.')}` : '';
+function formatPath(path: PropertyKey[]): string {
+  return path.length > 0 ? `.${path.map(String).join('.')}` : '';
 }
