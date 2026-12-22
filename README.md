@@ -53,7 +53,7 @@ The API is split by domain: `auth`, `beacons`, `zones`, `exhibits`, `assignments
 
 ### Prerequisites
 
-- Node.js 20+ and npm 10+
+- Node.js 22.13+ (required by the mobile app; the other parts run on 20+) and npm 10+
 - PostgreSQL 14+
 - For the mobile app: Xcode or Android Studio, and a physical phone for real BLE testing
 - Optional: Python 3.12 and [uv](https://docs.astral.sh/uv/) for the AI service
