@@ -1,7 +1,7 @@
 # NestJS API. Build context must be the backend/ workspace root.
 # Coolify: Base Directory = backend, Dockerfile = api/Dockerfile
 
-FROM node:20-bookworm-slim AS deps
+FROM node:22-bookworm-slim AS deps
 WORKDIR /app
 
 RUN apt-get update \
@@ -19,7 +19,7 @@ COPY api ./api
 RUN npm --workspace api run prisma:generate \
   && npm --workspace api run build
 
-FROM node:20-bookworm-slim AS runner
+FROM node:22-bookworm-slim AS runner
 WORKDIR /app
 
 RUN apt-get update \
